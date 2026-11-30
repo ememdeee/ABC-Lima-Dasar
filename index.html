@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABC Lima Dasar</title>
+<meta name="description" content="Game edukasi multiplayer ABC Lima Dasar: keluarkan jari, dapat huruf, tebak kata sesuai kategori.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3b2414">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- font dari Google Fonts: Poppins (teks biasa) + Young Serif (judul & huruf) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- library MQTT untuk kirim-terima pesan antar HP (lihat jaringan.js) -->
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js" defer></script>
+<script src="kamus.js" defer></script>
+<script src="jaringan.js" defer></script>
+<script src="wasit.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Bar atas: muncul setelah masuk room -->
+<header class="topbar" id="topbar" hidden>
+  <div><span class="titik" id="tb-titik" title="Status koneksi"></span>Room <b id="tb-kode">----</b></div>
+  <div id="tb-ronde">Lobby</div>
+  <div>Skor <b id="tb-skor">0</b></div>
+</header>
+<div class="banner" id="banner" hidden></div>
+
+<main>
+
+  <!-- 1. BERANDA (menu utama) -->
+  <section class="layar" id="layar-beranda">
+    <div class="logo">
+      <div class="logo-huruf" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+      <h1>Lima Dasar</h1>
+      <p>Permainan tradisional, kini di HP. Keluarkan jari, dapat huruf, adu cepat cari kata bareng 2–8 orang.</p>
+    </div>
+
+    <div class="kartu">
+      <label for="input-nama">Nama kamu</label>
+      <input type="text" id="input-nama" maxlength="15" placeholder="contoh: Budi" autocomplete="off" enterkeyhint="go">
+      <button class="tombol utama penuh" id="tombol-buat">Buat Room Baru</button>
+
+      <div class="pemisah"><span>atau gabung room teman</span></div>
+
+      <label for="input-kode">Kode room</label>
+      <div class="baris">
+        <input type="text" id="input-kode" maxlength="4" placeholder="KODE" autocomplete="off" autocapitalize="characters" class="input-kode" enterkeyhint="go">
+        <button class="tombol kuning" id="tombol-gabung">Gabung</button>
+      </div>
+    </div>
+
+    <details class="kartu cara-main">
+      <summary>Cara main</summary>
+      <ol>
+        <li>Satu orang (host) bikin room, lalu bagikan <b>kode room</b>-nya.</li>
+        <li>Teman-teman buka website ini, isi nama, lalu masukkan kode itu.</li>
+        <li>Host memilih kategori, jumlah ronde, dan waktu menjawab, lalu menekan <b>Mulai</b>.</li>
+        <li>Tiap ronde semua pemain memilih jumlah jari (0–5). Total jari jadi huruf: 1 = A, 2 = B, … 8 = H.</li>
+        <li>Ketik kata sesuai kategori yang diawali huruf itu sebelum waktu habis.</li>
+        <li>Jawaban benar dapat <b>10 poin</b>. Setelah semua ronde, skor tertinggi menang!</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- Layar tunggu saat mencari room -->
+  <section class="layar" id="layar-memuat" hidden>
+    <div class="kartu tengah memuat">
+      <div class="pemutar" aria-hidden="true"></div>
+      <p id="memuat-teks">Mencari room…</p>
+      <button class="tombol kecil" id="tombol-batal">Batal</button>
+    </div>
+  </section>
+
+  <!-- 2. LOBBY (ruang tunggu) -->
+  <section class="layar" id="layar-lobby" hidden>
+    <div class="kartu tengah">
+      <p class="label-kecil">Kode room</p>
+      <div class="kode-besar" id="lobby-kode">----</div>
+      <button class="tombol kecil" id="tombol-salin">Salin link undangan</button>
+      <p class="catatan" id="lobby-link"></p>
+    </div>
+
+    <div class="kartu">
+      <h2>Pemain <span class="redup" id="lobby-jumlah"></span></h2>
+      <ul class="daftar-pemain" id="lobby-pemain"></ul>
+    </div>
+
+    <div class="kartu pengaturan">
+      <h2>Pengaturan</h2>
+      <p class="catatan" id="atur-catatan"></p>
+      <label for="atur-kategori">Kategori</label>
+      <select id="atur-kategori">
+        <option value="acak">🎲 Acak (ganti tiap ronde)</option>
+        <option value="hewan">🐘 Hewan</option>
+        <option value="buah">🍎 Buah</option>
+        <option value="benda">🪑 Benda</option>
+        <option value="negara">🌍 Negara</option>
+        <option value="nama">🙋 Nama Orang</option>
+      </select>
+      <div class="dua-kolom">
+        <div>
+          <label for="atur-ronde">Jumlah ronde</label>
+          <select id="atur-ronde">
+            <option value="3">3 ronde</option>
+            <option value="5">5 ronde</option>
+            <option value="7">7 ronde</option>
+            <option value="10">10 ronde</option>
+          </select>
+        </div>
+        <div>
+          <label for="atur-waktu">Waktu menjawab</label>
+          <select id="atur-waktu">
+            <option value="15">15 detik</option>
+            <option value="30">30 detik</option>
+            <option value="45">45 detik</option>
+            <option value="60">60 detik</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="tombol utama penuh" id="tombol-mulai">Mulai Permainan</button>
+    <p class="catatan tengah" id="lobby-tunggu"></p>
+    <button class="tombol teks tombol-keluar">Keluar room</button>
+  </section>
+
+  <!-- 3. PILIH JARI -->
+  <section class="layar" id="layar-pilih-jari" hidden>
+    <div class="tengah"><span class="chip" id="pj-kategori"></span></div>
+    <h2 class="seruan">A, B, C… <em>lima dasar!</em></h2>
+    <p class="pesan-peringatan" id="pj-pesan" hidden></p>
+    <p class="tengah">Pilih berapa jari yang kamu keluarkan:</p>
+    <div class="pilihan-jari" id="pj-pilihan"></div>
+    <div class="timer"><div class="timer-isi"></div></div>
+    <p class="catatan tengah"><span class="sisa-waktu">0</span> detik lagi</p>
+    <ul class="status-pemain" id="pj-status"></ul>
+  </section>
+
+  <!-- 4. PENGHITUNGAN HURUF -->
+  <section class="layar" id="layar-huruf" hidden>
+    <p class="label-kecil tengah">Jari semua pemain</p>
+    <div class="tangan-pemain" id="hr-tangan"></div>
+    <p class="total-jari">Total: <b id="hr-total">0</b> jari</p>
+    <div class="huruf-besar" id="hr-huruf">?</div>
+    <p class="hitungan tengah" id="hr-hitung"></p>
+    <p class="tengah instruksi" id="hr-kategori"></p>
+  </section>
+
+  <!-- 5. MENJAWAB -->
+  <section class="layar" id="layar-jawab" hidden>
+    <div class="soal kartu">
+      <div class="huruf-sedang" id="jw-huruf">?</div>
+      <div>
+        <p class="label-kecil">Kategori</p>
+        <p class="soal-kategori" id="jw-kategori"></p>
+      </div>
+    </div>
+    <p class="instruksi tengah" id="jw-instruksi"></p>
+    <form class="form-jawab" id="form-jawab" autocomplete="off">
+      <input type="text" id="input-jawab" maxlength="40" placeholder="Ketik jawabanmu…" enterkeyhint="send" autocapitalize="words">
+      <button class="tombol utama" type="submit">Kirim</button>
+    </form>
+    <p class="terkirim" id="jw-terkirim" hidden></p>
+    <div class="timer"><div class="timer-isi"></div></div>
+    <p class="catatan tengah"><span class="sisa-waktu">0</span> detik lagi</p>
+    <ul class="status-pemain" id="jw-status"></ul>
+  </section>
+
+  <!-- 6. HASIL RONDE -->
+  <section class="layar" id="layar-hasil" hidden>
+    <div class="tengah">
+      <h2 id="hs-judul">Hasil Ronde</h2>
+      <p class="catatan" id="hs-sub"></p>
+    </div>
+    <ul class="daftar-hasil" id="hs-daftar"></ul>
+    <p class="catatan" id="hs-catatan-host" hidden>Kamu host: ketuk ⇄ kalau ada jawaban yang sebenarnya benar/salah.</p>
+    <div class="kartu contoh">
+      <p class="label-kecil">Contoh jawaban benar</p>
+      <p id="hs-contoh"></p>
+    </div>
+    <div class="kartu">
+      <h3>Papan skor</h3>
+      <ol class="papan-skor" id="hs-skor"></ol>
+    </div>
+    <button class="tombol utama penuh" id="tombol-lanjut">Lanjut</button>
+    <p class="catatan tengah" id="hs-tunggu"></p>
+  </section>
+
+  <!-- 7. HASIL AKHIR -->
+  <section class="layar" id="layar-selesai" hidden>
+    <div class="tengah">
+      <div class="piala" aria-hidden="true">🏆</div>
+      <h2 id="sl-judul">Selesai!</h2>
+      <p class="catatan" id="sl-sub"></p>
+    </div>
+    <div class="podium" id="sl-podium"></div>
+    <div class="kartu">
+      <h3>Peringkat akhir</h3>
+      <ol class="papan-skor" id="sl-skor"></ol>
+    </div>
+    <button class="tombol utama penuh" id="tombol-main-lagi">Main Lagi</button>
+    <p class="catatan tengah" id="sl-tunggu"></p>
+    <button class="tombol teks tombol-keluar">Keluar</button>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
