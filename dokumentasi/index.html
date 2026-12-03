@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Lima Dasar · Flipbook Dokumentasi Game</title>
+<meta name="description" content="Flipbook dokumentasi game edukasi ABC Lima Dasar.">
+<meta property="og:title" content="ABC Lima Dasar · Flipbook Dokumentasi">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.style.display="none"}},true)</script>
+<style>
+:root{
+  --kertas:#f7edd8; --kertas2:#efe0c0; --sogan:#4a2e17; --bata:#a8432b; --emas:#c99a2e; --nila:#1f2f5c;
+  --hijau:#dcebd2; --merah:#f4d6cf; --teks:#33200f;
+  --PW:440px; --PH:920px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 30%,#6b4527,#2e1b0c 80%);font-family:"Segoe UI",system-ui,sans-serif;color:var(--teks);overflow:hidden;display:flex;flex-direction:column}
+header.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#f7edd8;font-size:14px;flex:none}
+header.bar b{font-family:Georgia,serif;font-size:16px}
+header.bar .sp{flex:1}
+.btn{background:#f7edd8;color:var(--sogan);border:2px solid var(--sogan);border-radius:8px;padding:6px 12px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--sogan)}
+.btn:hover{background:#fff6e0}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sogan)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+#stage{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;perspective:2600px}
+#book{position:absolute;left:50%;top:50%;width:calc(var(--PW)*2);height:var(--PH);transform-origin:0 0;transform-style:preserve-3d}
+/* wide: leaves */
+.leaf{position:absolute;left:50%;top:0;width:var(--PW);height:var(--PH);transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,.1,.2,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.page{width:100%;height:100%;background:var(--kertas);padding:30px 30px 40px;position:relative;font-size:15px;line-height:1.45;
+ background-image:radial-gradient(circle at 12px 12px,rgba(168,67,43,.07) 2px,transparent 3px);background-size:24px 24px}
+.face.front .page{border-radius:0 10px 10px 0;box-shadow:inset 14px 0 18px -12px rgba(74,46,23,.35)}
+.face.back .page{border-radius:10px 0 0 10px;box-shadow:inset -14px 0 18px -12px rgba(74,46,23,.35)}
+.pn{position:absolute;bottom:12px;font-size:12px;color:#7a5a3a;font-weight:600}
+.face.front .pn{right:24px}.face.back .pn{left:24px}
+.pt{position:absolute;top:10px;font-size:11px;color:#8a6a47;letter-spacing:.08em;text-transform:uppercase}
+.face.front .pt{right:24px}.face.back .pt{left:24px}
+/* single mode (narrow) */
+body.single #book{width:var(--PW)}
+body.single .leaf{display:none}
+body.single #single{display:block}
+#single{display:none;position:absolute;inset:0}
+#single .page{border-radius:10px;box-shadow:0 0 0 2px var(--sogan)}
+#single.anim{animation:turn .45s ease}
+@keyframes turn{from{transform:rotateY(-70deg);opacity:.2}to{transform:none;opacity:1}}
+/* type */
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--sogan);line-height:1.15}
+h2{font-size:26px;margin:6px 0 4px}
+h3{font-size:17px;margin:10px 0 4px;color:var(--bata)}
+.bab{display:inline-block;background:var(--bata);color:#fff;font:700 12px "Segoe UI";letter-spacing:.1em;padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.orn{height:10px;margin:6px 0 10px;background:repeating-linear-gradient(135deg,var(--emas) 0 6px,transparent 6px 12px);border-radius:3px;opacity:.9}
+p{margin:6px 0}
+ul.l{margin:6px 0 6px 18px}ul.l li{margin:3px 0}
+.card{background:#fffaf0;border:2px solid var(--sogan);border-radius:10px;padding:9px 11px;box-shadow:0 3px 0 rgba(74,46,23,.5);margin:8px 0}
+.card.gold{background:#fbeec6}.card.nila{background:#e3e8f7;border-color:var(--nila)}
+.tip{border-left:5px solid var(--emas);background:#fbeec6;padding:7px 10px;border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.warn{border-left-color:var(--bata);background:var(--merah)}
+code,.code{font-family:Consolas,"Courier New",monospace}
+code{background:#eadcc0;padding:0 4px;border-radius:4px;font-size:.92em}
+pre{background:#2b2118;color:#f6e8c8;border-radius:8px;padding:9px 11px;font:12.5px/1.45 Consolas,"Courier New",monospace;overflow:hidden;margin:6px 0;white-space:pre-wrap}
+pre .c{color:#9fc59a}pre .k{color:#f2b36d}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{border:1.5px solid #b79d78;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:var(--sogan);color:#f7edd8;font-weight:600}
+tr:nth-child(even) td{background:rgba(255,250,240,.6)}
+a{color:var(--nila);font-weight:600}
+.go{cursor:pointer;color:var(--nila);font-weight:600;text-decoration:underline;background:none;border:0;font:inherit;text-align:left}
+/* cover */
+.cover{background:linear-gradient(160deg,#5b2f1a,#2d1608);color:#f7edd8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:0}
+.cover h1{color:#f7edd8;font-size:44px;margin-top:14px}
+.cover p{color:#ead9b4}
+.blocks{display:flex;gap:10px}
+.blk{width:74px;height:74px;border-radius:10px;border:3px solid #2b1a0b;display:grid;place-items:center;font:900 44px Georgia,serif;color:#2b1a0b;box-shadow:0 5px 0 #2b1a0b;transform:rotate(var(--r))}
+.cover .gar{width:70%;height:12px;margin:18px 0;background:repeating-linear-gradient(135deg,var(--emas) 0 7px,transparent 7px 14px)}
+.cover small{position:absolute;bottom:26px;left:0;right:0;color:#d9c291;letter-spacing:.12em;font-size:12px}
+/* toc */
+.toc{list-style:none;margin-top:8px}
+.toc li{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1.5px dotted #b79d78}
+.toc .no{width:26px;height:26px;border-radius:50%;background:var(--bata);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.toc .bt{flex:1}.toc .pg{color:#7a5a3a;font-size:13px}
+.toc .bt button{font-size:14.5px}
+.toc h4{font:700 11px "Segoe UI";letter-spacing:.1em;text-transform:uppercase;color:#7a5a3a;margin:10px 0 0}
+/* shots */
+.shots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.shot{flex:1 1 0;min-width:0;text-align:center;font-size:12.5px;line-height:1.3}
+.shot img{width:100%;border:2px solid var(--sogan);border-radius:10px;box-shadow:0 3px 0 rgba(74,46,23,.5);display:block;margin-bottom:4px}
+.shot b{display:block;color:var(--bata);font-size:13px}
+.shots.big{display:flex;place-items:normal;gap:12px;margin:10px 0}
+.shots.big .shot{font-size:15px;line-height:1.4;text-align:left;color:var(--teks)}
+.shots.big .shot img{border-width:3px;cursor:zoom-in;margin:0 auto 8px;width:auto;max-width:100%;max-height:480px}
+.shots.big .shot b{display:inline}
+.shots.big .shot .lbl{font-weight:700;background:var(--bata);color:#fff;display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;margin-top:2px;letter-spacing:.04em;margin-bottom:5px}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-height:94vh;max-width:94vw;border-radius:12px;border:3px solid #f7edd8}
+.step{display:flex;gap:8px;margin:7px 0;font-size:13.5px;line-height:1.35}
+.step i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--nila);color:#fff;font:700 13px "Segoe UI";font-style:normal;display:grid;place-items:center;margin-top:1px}
+/* files */
+.files{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fl{background:#fffaf0;border:2px solid var(--sogan);border-radius:9px;padding:6px 8px;font-size:12.5px;line-height:1.3}
+.fl b{font-family:Consolas,monospace;font-size:13px;color:var(--nila)}
+.fl em{display:block;color:var(--bata);font-style:normal;font-weight:700;font-size:12px}
+/* diagram arch */
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:12.5px;text-align:center}
+.arch div{border:2px solid var(--sogan);border-radius:9px;padding:6px;background:#fffaf0}
+.arch .srv{grid-column:1/3;background:var(--nila);color:#fff;border-color:var(--nila)}
+.arch .arrow{border:0;background:none;grid-column:1/3;font-size:12px;color:var(--bata);font-weight:700;padding:0}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;font-size:12.5px;margin-top:4px}
+.fb{width:230px;text-align:center;padding:4px 6px;border:2px solid var(--sogan);border-radius:8px;background:#fffaf0;position:relative}
+.fb.d{background:#fbeec6;border-radius:18px;border-color:var(--bata)}
+.fb small{display:block;color:#7a5a3a;font-size:11px;line-height:1.2}
+.fa{height:12px;color:var(--bata);font-weight:700;line-height:12px;font-size:12px}
+.tag{font:700 10px "Segoe UI";letter-spacing:.05em;padding:1px 6px;border-radius:99px;color:#fff;margin-left:4px;vertical-align:1px}
+.t-seq{background:#3b7a57}.t-loop{background:var(--nila)}.t-until{background:#7a4aa8}.t-br{background:var(--bata)}
+/* sim */
+.fingers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.pl{background:#fffaf0;border:2px solid var(--sogan);border-radius:9px;padding:5px 7px;font-size:13px}
+.pl label{display:block;font-weight:700;color:var(--sogan)}
+.pl .row{display:flex;align-items:center;gap:4px;margin-top:3px}
+.pl .row button{width:26px;height:26px;border-radius:6px;border:2px solid var(--sogan);background:var(--emas);font-weight:700;cursor:pointer;color:var(--sogan)}
+.pl .row output{flex:1;text-align:center;font:700 18px Georgia}
+.big{display:grid;place-items:center;margin:6px 0}
+.kotak{width:104px;height:104px;border-radius:14px;background:linear-gradient(135deg,#e9c26a,#c99a2e);border:3px solid #2b1a0b;box-shadow:0 5px 0 #2b1a0b;font:900 66px Georgia,serif;color:#2b1a0b;display:grid;place-items:center;transition:transform .2s}
+.kotak.pop{transform:scale(1.12) rotate(-4deg)}
+.simtxt{text-align:center;font-weight:600;margin-top:6px;min-height:22px}
+/* quiz */
+.q{margin:6px 0 8px}
+.q p{font-weight:600;font-size:14px;margin:0 0 3px}
+.q .o{display:flex;flex-wrap:wrap;gap:5px}
+.q .o button{flex:1 1 45%;text-align:left;font:13px "Segoe UI";padding:4px 7px;border:2px solid var(--sogan);border-radius:8px;background:#fffaf0;cursor:pointer;color:var(--teks)}
+.q .o button:hover{background:#fff1cf}
+.q .o button.ok{background:var(--hijau);border-color:#3b7a57}
+.q .o button.no{background:var(--merah);border-color:var(--bata)}
+.q .fb2{font-size:12.5px;min-height:16px;color:#5a3d20;margin-top:2px}
+.score{text-align:center;font:700 18px Georgia;color:var(--sogan);margin-top:6px}
+/* nav */
+nav.ctl{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px 12px;flex:none;color:#f7edd8;font-size:14px}
+#prog{width:min(260px,30vw);height:8px;background:#00000055;border-radius:9px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--emas);transition:width .4s}
+#lab{min-width:90px;text-align:center}
+.hint{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#d9c291;font-size:12px;pointer-events:none}
+.sr{position:absolute;left:-9999px}
+.final{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%}
+@media (max-width:600px){#prog{display:none}nav.ctl{gap:4px;padding:6px 6px 10px}nav.ctl .btn{padding:6px 8px;font-size:13px}#lab{min-width:70px;font-size:12px}header.bar span:nth-of-type(1){display:none}}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}#single.anim{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>ABC Lima Dasar</b><span>· Flipbook dokumentasi game</span><span class="sp"></span>
+  <button class="btn" id="bToc" title="Buka Daftar Isi">☰ Daftar Isi</button>
+</header>
+
+<div id="stage" aria-live="polite">
+  <div id="book"></div>
+</div>
+
+<nav class="ctl" aria-label="Navigasi halaman">
+  <button class="btn" id="bFirst" title="Ke sampul" aria-label="Ke sampul">⏮</button>
+  <button class="btn" id="bPrev" aria-label="Halaman sebelumnya">◀ Sebelumnya</button>
+  <span id="lab">Sampul</span>
+  <div id="prog" aria-hidden="true"><i></i></div>
+  <button class="btn" id="bNext" aria-label="Halaman berikutnya">Berikutnya ▶</button>
+  <button class="btn" id="bLast" title="Ke penutup" aria-label="Ke halaman terakhir">⏭</button>
+</nav>
+
+<div id="lb" role="dialog" aria-label="Gambar diperbesar"><img alt=""></div>
+<script>
+/* ============ ISI HALAMAN ============ */
+const REPO='https://github.com/ememdeee/ABC-Lima-Dasar';
+const GAME='https://abc-lima-dasar-nine.vercel.app/';
+const T=(n,txt)=>`<button class="go" data-go="${n}">${txt}</button>`;
+const shot=(src,alt,cap,t)=>`<div class="shot"><img src="img/m/${src}" data-full="img/${src}" alt="${alt}" loading="lazy"><span class="lbl">${t}</span><br>${cap}</div>`;
+
+const P=[];   // tiap elemen: {t:'judul-kepala', h:'html', cls:''}
+
+/* 0 Sampul */
+P.push({t:'Sampul',cls:'cover',nonum:1,h:`
+ <div class="blocks" aria-hidden="true"><div class="blk" style="background:#e3b873;--r:-6deg">A</div><div class="blk" style="background:#c9573c;--r:3deg;color:#fff3dd">B</div><div class="blk" style="background:#3b5a9a;--r:-3deg;color:#fff3dd">C</div></div>
+ <h1>Lima Dasar</h1>
+ <div class="gar" aria-hidden="true"></div>
+ <p style="font-size:18px">Dokumentasi Game Digital</p>
+ <p style="font-size:14px;margin-top:4px">Cara memakai website &amp; penjelasan alur kodenya</p>
+ <small>Adibah Karimah · 250106110166</small>`});
+
+/* 1 Daftar Isi */
+P.push({t:'Daftar Isi',h:`
+ <span class="bab">Daftar Isi</span><h2>Isi buku ini</h2><div class="orn"></div>
+ <ul class="toc">
+  <li><span class="no">★</span><span class="bt">${T(2,'Pengantar')}</span><span class="pg">hlm 3</span></li>
+  <h4>Isi utama</h4>
+  <li><span class="no">1</span><span class="bt">${T(3,'Sekilas tentang game')}</span><span class="pg">hlm 4</span></li>
+  <li><span class="no">2</span><span class="bt">${T(4,'Isi folder &amp; fungsi tiap file')}</span><span class="pg">hlm 5</span></li>
+  <li><span class="no">3</span><span class="bt">${T(5,'Cara membuka website')}</span><span class="pg">hlm 6</span></li>
+  <li><span class="no">4</span><span class="bt">${T(6,'Cara bermain (bergambar)')}</span><span class="pg">hlm 7–11</span></li>
+  <li><span class="no">5</span><span class="bt">${T(11,'Alur kode: gambaran besar')}</span><span class="pg">hlm 12</span></li>
+  <li><span class="no">6</span><span class="bt">${T(12,'Alur satu permainan')}</span><span class="pg">hlm 13</span></li>
+  <li><span class="no">7</span><span class="bt">${T(13,'Perjalanan satu jawaban')}</span><span class="pg">hlm 14</span></li>
+  <li><span class="no">8</span><span class="bt">${T(14,'Sequence, looping, loop until, branching')}</span><span class="pg">hlm 15–16</span></li>
+  <li><span class="no">9</span><span class="bt">${T(16,'Input – Process – Output')}</span><span class="pg">hlm 17</span></li>
+  <li><span class="no">10</span><span class="bt">${T(17,'Cek fitur rancangan')}</span><span class="pg">hlm 18</span></li>
+  <li><span class="no">11</span><span class="bt">${T(17,'Mengubah isi game')}</span><span class="pg">hlm 18</span></li>
+  <li><span class="no">12</span><span class="bt">${T(18,'Kalau ada masalah')}</span><span class="pg">hlm 19</span></li>
+  <h4>Setelah membaca</h4>
+  <li><span class="no">✎</span><span class="bt">${T(19,'Aktivitas: simulator jari → huruf &amp; kuis')}</span><span class="pg">hlm 20–21</span></li>
+  <li><span class="no">Σ</span><span class="bt">${T(21,'Rangkuman &amp; penutup')}</span><span class="pg">hlm 22–23</span></li>
+ </ul>`});
+
+/* 2 Pengantar */
+P.push({t:'Pengantar',h:`
+ <span class="bab">Pengantar</span><h2>Selamat datang!</h2><div class="orn"></div>
+ <p><b>ABC Lima Dasar</b> adalah permainan tradisional yang dibuat jadi website. Dimainkan <b>2–8 orang</b> dari HP atau laptop masing-masing: tiap orang mengeluarkan jari, jumlahnya diubah jadi <b>huruf</b>, lalu semua adu cepat menulis kata yang diawali huruf itu.</p>
+ <div class="card gold"><b>Buku ini menjawab dua hal</b>
+  <ul class="l"><li>Bagaimana <b>memakai</b> websitenya, dari membuka sampai menang.</li><li>Bagaimana <b>kodenya bekerja</b>, supaya kamu bisa menjelaskan atau mengubahnya.</li></ul></div>
+ <h3>Untuk siapa?</h3>
+ <ul class="l"><li>Pemain yang ingin tahu cara bergabung dan bermain.</li><li>Host / pembuat room yang akan presentasi di kelas.</li><li>Pelajar algoritma: ada contoh <i>sequence, looping, loop until,</i> dan <i>branching</i> di kode asli.</li></ul>
+ <h3>Cara membaca flipbook</h3>
+ <ul class="l"><li>Klik tepi halaman, tombol ◀ ▶, atau tekan tombol panah di keyboard.</li><li>Di layar sentuh, geser jari ke kiri atau kanan.</li><li>Teks bergaris bawah bisa diklik untuk lompat halaman.</li></ul>
+ <div class="tip">Tidak perlu install apa pun. Cukup browser dan internet.</div>`});
+
+/* 3 Bab 1 */
+P.push({t:'Bab 1 · Sekilas game',h:`
+ <span class="bab">Bab 1</span><h2>Sekilas tentang game</h2><div class="orn"></div>
+ <p style="font-size:14px">Satu orang membuat <i>room</i>, yang lain masuk pakai <b>kode 4 huruf</b>. Semua fitur rancangan sudah jadi: room multiplayer, kategori, jari jadi huruf, cek jawaban otomatis, skor, batas waktu, ronde berulang, peringkat, dan pemenang.</p>
+ <table>
+  <tr><th style="width:27%">Bagian</th><th>Aturan</th></tr>
+  <tr><td>Pemain</td><td>2–8 orang. Host ikut main.</td></tr>
+  <tr><td>Kategori</td><td>Hewan, Buah, Benda, Negara, Nama Orang, atau Acak. Dipilih host.</td></tr>
+  <tr><td>Ronde</td><td>Bawaan 5; host bisa 3, 7, atau 10.</td></tr>
+  <tr><td>Memilih jari</td><td>0–5 jari dalam 10 detik. Pilihan lain dirahasiakan. Yang telat dipilihkan acak.</td></tr>
+  <tr><td>Jari → huruf</td><td>1=A, 2=B, … 26=Z, lalu balik ke A (27=A). Total 0 = pilih ulang.</td></tr>
+  <tr><td>Menjawab</td><td>Satu kata, 30 detik (bisa 15/45/60). Hanya sekali kirim.</td></tr>
+  <tr><td>Penilaian</td><td>Benar +10, salah 0. Benar = huruf awal cocok &amp; ada di kamus. Host bisa koreksi.</td></tr>
+  <tr><td>Pemenang</td><td>Skor tertinggi. Skor sama = peringkat sama.</td></tr>
+ </table>
+ <div class="tip">Yang dibutuhkan: browser (Chrome, Edge, Safari, Firefox) dan internet. Tanpa akun.</div>`});
+
+/* 4 Bab 2 */
+P.push({t:'Bab 2 · Isi folder',h:`
+ <span class="bab">Bab 2</span><h2>Isi folder &amp; fungsi file</h2><div class="orn"></div>
+ <p style="font-size:14px">Kode ada di repo GitHub <a href="${REPO}" target="_blank" rel="noopener">ememdeee/ABC-Lima-Dasar</a>: 6 file utama, plus <code>README.md</code> dan <code>favicon.svg</code>.</p>
+ <div class="files">
+  <div class="fl"><b>index.html</b><em>Panggung</em>Kerangka semua layar. Hanya satu layar tampil sekali waktu.</div>
+  <div class="fl"><b>style.css</b><em>Kostum</em>Tampilan Nusantara: batik sogan, merah bata, emas, nila; ubin huruf seperti balok kayu.</div>
+  <div class="fl"><b>kamus.js</b><em>Buku kamus</em>5 kategori dan daftar kata yang dianggap benar.</div>
+  <div class="fl"><b>jaringan.js</b><em>Kantor pos</em>Kirim-terima pesan antar-HP lewat server pesan publik.</div>
+  <div class="fl"><b>wasit.js</b><em>Wasit</em>Seluruh aturan main: ronde, hitung jari, tentukan huruf, cek jawaban, skor. Hanya jalan di browser host.</div>
+  <div class="fl"><b>app.js</b><em>Layar &amp; tombol</em>Menangkap klik, kirim pilihan ke wasit, menggambar layar sesuai keadaan terbaru.</div>
+ </div>
+ <div class="card nila" style="font-size:13.5px"><b>Kenapa wasitnya di browser host?</b><br>Website ini statis (HTML, CSS, JS saja, tanpa server sendiri), jadi bisa dibuka gratis, misalnya di GitHub Pages. "Server permainan" diserahkan ke browser host; HP lain hanya mengirim pilihan dan menampilkan hasil.</div>`});
+
+/* 5 Bab 3 */
+P.push({t:'Bab 3 · Membuka website',h:`
+ <span class="bab">Bab 3</span><h2>Cara membuka website</h2><div class="orn"></div>
+ <h3>A. Versi online (paling gampang)</h3>
+ <p style="font-size:14px">Game sudah online. Cukup klik link ini dari HP atau laptop, tanpa install apa pun:</p>
+ <p><a class="btn" style="text-decoration:none;display:inline-block" href="${GAME}" target="_blank" rel="noopener">▶ Main sekarang</a><br><a href="${GAME}" target="_blank" rel="noopener">abc-lima-dasar-nine.vercel.app</a></p>
+ <p style="font-size:13px;color:#5a3d20">Bagikan link yang sama ke teman-temanmu.</p>
+ <h3>B. Di komputer sendiri</h3>
+ <div class="step"><i>1</i><span>Download repo (Code → Download ZIP) lalu ekstrak, atau clone.</span></div>
+ <div class="step"><i>2</i><span>Buka folder di VS Code, klik kanan <code>index.html</code> → <b>Open with Live Server</b>.</span></div>
+ <div class="step"><i>3</i><span>Browser terbuka di <code>http://127.0.0.1:5500/</code>. Bisa juga klik dua kali <code>index.html</code>.</span></div>
+ <h3>C. Mencoba sendirian</h3>
+ <p style="font-size:14px">Buka website di 2–3 tab. Tiap tab = satu pemain. Tab pertama membuat room, tab lain gabung pakai kodenya.</p>
+ <div class="tip warn"><b>Presentasi di kelas:</b> host pakai laptop ke proyektor. Teman buka link dari HP. <b>Jangan tutup atau refresh tab host</b>, karena room akan bubar. Beda Wi-Fi atau kuota tetap bisa.</div>`});
+
+/* 6-10 Bab 4 */
+P.push({t:'Bab 4 · Cara bermain',h:`
+ <span class="bab">Bab 4</span><h2>Cara bermain <small style="font-size:14px;color:#7a5a3a">(1/5)</small></h2><div class="orn"></div>
+ <p style="font-size:14px;margin-top:0">Gambar diambil dari permainan sungguhan dengan 3 pemain: <b>Budi</b> (host), <b>Sari</b>, dan <b>Doni</b>. Klik gambar untuk memperbesar.</p>
+ <div class="shots big">
+  ${shot('p5_1.png','Layar menu utama dengan kolom nama dan tombol Buat Room Baru','Isi nama (maks. 15 huruf), lalu tekan <b>Buat Room Baru</b>. Yang membuat room otomatis jadi <b>host</b>.','LANGKAH 1 · Menu utama')}
+  ${shot('p5_2.png','Menu utama dengan kolom kode room terisi FCAV','Teman mengisi nama, ketik <b>kode room 4 huruf</b>, lalu tekan <b>Gabung</b>. Lewat link undangan, kode terisi sendiri.','LANGKAH 2 · Bergabung')}
+ </div>
+ <div class="tip warn" style="font-size:14.5px">Gabung bisa <b>ditolak</b> jika: kode salah, room penuh (8 orang), nama sudah dipakai, atau permainan sudah berjalan.</div>`});
+P.push({t:'Bab 4 · Cara bermain',h:`
+ <span class="bab">Bab 4</span><h2>Cara bermain <small style="font-size:14px;color:#7a5a3a">(2/5)</small></h2><div class="orn"></div>
+ 
+ <div class="shots big">
+  ${shot('p6_1.png','Lobby tampilan host: kode room, daftar pemain, pengaturan, tombol Mulai Permainan','<b>Host</b> mengatur kategori, jumlah ronde, dan waktu menjawab, lalu menekan <b>Mulai Permainan</b> (aktif jika ada minimal 2 pemain).','LANGKAH 3a · Lobby host')}
+  ${shot('p6_2.png','Lobby tampilan pemain: pengaturan terlihat tetapi tidak bisa diubah','<b>Pemain lain</b> melihat pengaturan yang sama, tetapi tidak bisa mengubahnya. Tinggal menunggu host.','LANGKAH 3b · Lobby pemain')}
+ </div>
+ <div class="tip" style="font-size:14.5px">Lobby menampilkan <b>kode room</b>, tombol <b>Salin link undangan</b>, dan daftar pemain yang sudah masuk.</div>`});
+P.push({t:'Bab 4 · Cara bermain',h:`
+ <span class="bab">Bab 4</span><h2>Cara bermain <small style="font-size:14px;color:#7a5a3a">(3/5)</small></h2><div class="orn"></div>
+ 
+ <div class="shots big">
+  ${shot('p6_3.png','Layar memilih jumlah jari 0 sampai 5 dengan batas waktu 10 detik','Ketuk gambar tangan <b>0 sampai 5 jari</b>. Pilihan boleh diganti selama waktu (10 detik) belum habis. Tanda <b>✓</b> = pemain sudah memilih.','LANGKAH 4 · Keluarkan jari')}
+  ${shot('p7_1.png','Layar jari dijumlahkan: Budi 3, Sari 2, Doni 3, total 8 menjadi huruf H','Jari semua pemain dibuka lalu dijumlahkan. Contoh: 3 + 2 + 3 = <b>8 jari</b>, dihitung A, B, C… berhenti di <b>H</b>.','LANGKAH 5 · Jari jadi huruf')}
+ </div>
+ <div class="tip" style="font-size:14.5px">Jari pemain lain <b>tidak terlihat</b> saat memilih, jadi tidak bisa curang. Kalau semua sudah memilih, game langsung lanjut.</div>`});
+P.push({t:'Bab 4 · Cara bermain',h:`
+ <span class="bab">Bab 4</span><h2>Cara bermain <small style="font-size:14px;color:#7a5a3a">(4/5)</small></h2><div class="orn"></div>
+ 
+ <div class="shots big">
+  ${shot('p7_2.png','Layar menjawab: kategori Hewan, huruf H, kata Hamster diketik','Ketik satu kata sesuai kategori dan huruf (contoh: Hewan + H = <b>Hamster</b>), lalu tekan <b>Kirim</b> atau Enter.','LANGKAH 6 · Menjawab')}
+  ${shot('p8_1.png','Hasil ronde: jawaban benar hijau plus 10, salah merah, plus papan skor','<b style="color:#2f6b45">Hijau +10</b> = benar. <b style="color:#a8432b">Merah 0</b> = salah, lengkap dengan alasannya (misal "Kucing" bukan huruf H).','LANGKAH 7 · Hasil ronde')}
+ </div>
+ <div class="tip" style="font-size:14.5px">Jawaban hanya bisa dikirim <b>sekali</b>. Host bisa mengoreksi hasil lewat tombol <b>⇄</b>, lalu menekan <b>Lanjut</b> ke ronde berikutnya.</div>`});
+P.push({t:'Bab 4 · Cara bermain',h:`
+ <span class="bab">Bab 4</span><h2>Cara bermain <small style="font-size:14px;color:#7a5a3a">(5/5)</small></h2><div class="orn"></div>
+ 
+ <div class="shots big">
+  ${shot('p8_2.png','Pesan Ulang ya karena total jari 0, pemain memilih jari lagi','Kalau semua memilih <b>0 jari</b>, total = 0 dan tidak ada huruf. Muncul <b>"Ulang ya!"</b> dan semua memilih lagi.','LANGKAH 8 · Total jari 0')}
+  ${shot('p9_1.png','Podium juara 3 besar dan peringkat akhir, Budi menang dengan 30 poin','Setelah ronde terakhir muncul <b>pemenang</b>, podium 3 besar, dan peringkat akhir. Skor sama = <b>"Seri!"</b>.','LANGKAH 9 · Hasil akhir')}
+ </div>
+ <div class="tip" style="font-size:14.5px">Host menekan <b>Main Lagi</b> untuk kembali ke lobby dengan skor 0, tanpa membuat room baru. Siapa pun bisa menekan <b>Keluar</b>.</div>`});
+
+/* 9 Bab 5 */
+P.push({t:'Bab 5 · Alur kode',h:`
+ <span class="bab">Bab 5</span><h2>Alur kode: gambaran besar</h2><div class="orn"></div>
+ <p style="font-size:14px">Bayangkan satu grup chat untuk satu room, berisi dua jenis pesan:</p>
+ <div class="arch">
+  <div><b>Browser HOST</b><br>wasit.js + app.js</div>
+  <div><b>HP PEMAIN</b><br>app.js</div>
+  <div class="arrow">⇅ lewat internet</div>
+  <div class="srv">Server pesan publik (MQTT)<br><small>grup "ke-wasit" = AKSI · grup "ke-pemain" = KEADAAN</small></div>
+ </div>
+ <div class="card" style="font-size:13px"><b>Aksi</b> (pemain → wasit): <code>{ jenis:'pilih-jari', jari:3 }</code><br><b>Keadaan</b> (wasit → semua): "foto" kondisi game: tahap, ronde, huruf, skor, sisa waktu.</div>
+ <div class="tip" style="font-size:13px"><b>Prinsip utama:</b> layar pemain tidak pernah mengubah permainan sendiri. Layar hanya (1) mengirim aksi dan (2) menggambar ulang tiap menerima keadaan baru, jadi semua orang melihat hal yang sama.</div>
+ <table style="font-size:12.5px">
+  <tr><th>Tahap (fase)</th><th>Berakhir kalau</th></tr>
+  <tr><td><code>lobby</code> menunggu pemain</td><td>Host menekan Mulai</td></tr>
+  <tr><td><code>pilih-jari</code></td><td>Semua memilih / 10 dtk</td></tr>
+  <tr><td><code>huruf</code> animasi hitung</td><td>6 detik</td></tr>
+  <tr><td><code>jawab</code></td><td>Semua menjawab / 30 dtk</td></tr>
+  <tr><td><code>hasil</code></td><td>Host menekan Lanjut</td></tr>
+  <tr><td><code>selesai</code> podium</td><td>Main Lagi / Keluar</td></tr>
+ </table>`});
+
+/* 10 Bab 6 */
+P.push({t:'Bab 6 · Alur permainan',h:`
+ <span class="bab">Bab 6</span><h2>Alur satu permainan</h2>
+ <p style="font-size:12.5px;margin:2px 0">Isi fungsi <code>jalankanPermainan</code> di <code>wasit.js</code>, "jantung" game.</p>
+ <div class="flow">
+  <div class="fb">Host menekan "Mulai" <span class="tag t-seq">SEQUENCE</span></div><div class="fa">▼</div>
+  <div class="fb">Ronde + 1, tentukan kategori</div><div class="fa">▼</div>
+  <div class="fb">Semua pemain pilih jari<small>maks. 10 detik, lalu dijumlahkan</small><span class="tag t-loop">LOOPING</span></div><div class="fa">▼</div>
+  <div class="fb d">Total jari = 0 ? <span class="tag t-until">LOOP UNTIL</span><small>Ya → pilih ulang ↺ · Tidak ↓</small></div><div class="fa">▼</div>
+  <div class="fb">Total jari → huruf<small>1=A, 2=B … (animasi 6 detik)</small></div><div class="fa">▼</div>
+  <div class="fb">Semua pemain menjawab<small>maks. 30 detik</small></div><div class="fa">▼</div>
+  <div class="fb">Periksa jawaban tiap pemain <span class="tag t-br">IF/ELSE</span><small>benar +10, salah 0</small></div><div class="fa">▼</div>
+  <div class="fb">Tampilkan hasil ronde<small>tunggu host menekan "Lanjut"</small></div><div class="fa">▼</div>
+  <div class="fb d">Ronde &lt; jumlah ronde ? <span class="tag t-until">LOOP UNTIL</span><small>Ya → ronde berikutnya ↺ · Tidak ↓</small></div><div class="fa">▼</div>
+  <div class="fb">Hasil akhir &amp; pemenang</div>
+ </div>`});
+
+/* 11 Bab 7 */
+P.push({t:'Bab 7 · Satu jawaban',h:`
+ <span class="bab">Bab 7</span><h2>Perjalanan satu jawaban</h2><div class="orn"></div>
+ <p style="font-size:13px;margin:0 0 4px">Dari Sari menekan Kirim sampai semua HP menampilkan hasil:</p>
+ <div class="step"><i>1</i><span><code>app.js</code> <code>kirimAksi</code> membungkus jawaban jadi <code>{jenis:'jawab', teks:'Hamster'}</code>.</span></div>
+ <div class="step"><i>2</i><span><code>app.js</code> Sari bukan host → aksi dikirim lewat jaringan <span class="tag t-br">BRANCH</span></span></div>
+ <div class="step"><i>3</i><span><code>jaringan.js</code> kirim ke grup "ke-wasit".</span></div>
+ <div class="step"><i>4</i><span><code>jaringan.js</code> di laptop host, pesan diterima &amp; diteruskan ke wasit.</span></div>
+ <div class="step"><i>5</i><span><code>wasit.js</code> <code>terimaAksi</code> → <code>prosesJawab</code> menyimpan jawaban.</span></div>
+ <div class="step"><i>6</i><span><code>cekSemuaSelesai</code>: belum semua? umumkan ✓ Sari. Sudah? akhiri tahap menjawab.</span></div>
+ <div class="step"><i>7</i><span><code>nilaiSemuaJawaban</code> + <code>periksaJawaban</code>: huruf awal H? ada di kamus Hewan? → skor +10.</span></div>
+ <div class="step"><i>8</i><span>Tahap jadi "hasil"; <code>umumkan</code> kirim keadaan baru ke "ke-pemain".</span></div>
+ <div class="step"><i>9</i><span><code>app.js</code> semua HP menerima, <code>gambarUlang</code> menampilkan Hasil Ronde.</span></div>
+ <div class="tip" style="font-size:12.5px">Semua aksi lain berpola sama: aksi → wasit memproses → keadaan diumumkan → layar digambar ulang.</div>`});
+
+/* 12 Bab 8 a */
+P.push({t:'Bab 8 · Konsep algoritma',h:`
+ <span class="bab">Bab 8</span><h2>Konsep algoritma <small style="font-size:14px;color:#7a5a3a">(1/2)</small></h2><div class="orn"></div>
+ <p style="font-size:13px;margin:0">Di <code>wasit.js</code> dan <code>app.js</code>, tiap penerapan diberi komentar penanda <b>[SEQUENCE] [LOOPING] [LOOP UNTIL] [BRANCHING]</b>.</p>
+ <h3>A · Sequence <span class="tag t-seq">urutan</span></h3>
+ <pre>room.ronde = room.ronde + 1;
+room.kategori = pilihKategoriRonde(room);
+<span class="k">await</span> fasePilihJari(room);   <span class="c">// jari</span>
+total = hitungTotalJari(room);
+room.huruf = jariKeHuruf(total);
+<span class="k">await</span> faseTampilHuruf(room);
+<span class="k">await</span> faseJawab(room);       <span class="c">// jawab</span>
+nilaiSemuaJawaban(room);
+<span class="k">await</span> faseHasil(room);</pre>
+ <p style="font-size:12.5px;margin:2px 0">Langkah jalan satu per satu dari atas ke bawah. <code>await</code> = "tunggu tahap ini selesai dulu".</p>
+ <h3>B · Looping <span class="tag t-loop">perulangan</span></h3>
+ <pre><span class="k">function</span> hitungTotalJari(room) {
+  <span class="k">let</span> total = 0;
+  <span class="k">for</span> (<span class="k">const</span> p <span class="k">of</span> room.pemain) {
+    total = total + p.jari;
+  }
+  <span class="k">return</span> total;
+}</pre>
+ <p style="font-size:12.5px;margin:2px 0">Mengulang langkah sama untuk tiap pemain. Juga dipakai di <code>nilaiSemuaJawaban</code>, <code>hitungPeringkat</code>, <code>detakJantung</code>.</p>`});
+
+/* 13 Bab 8 b */
+P.push({t:'Bab 8 · Konsep algoritma',h:`
+ <span class="bab">Bab 8</span><h2>Konsep algoritma <small style="font-size:14px;color:#7a5a3a">(2/2)</small></h2><div class="orn"></div>
+ <h3>C · Loop Until <span class="tag t-until">ulang sampai</span></h3>
+ <pre><span class="k">do</span> {
+  room.ronde = room.ronde + 1;
+  <span class="c">// ... satu ronde penuh ...</span>
+} <span class="k">while</span> (room.ronde &lt; room.pengaturan.jumlahRonde);</pre>
+ <p style="font-size:12.5px;margin:2px 0">Kerjakan dulu, baru cek. Ronde &lt; 5 → ulang; ronde = 5 → berhenti, tampilkan hasil akhir. Loop until kedua: pilih jari diulang <code>while (total === 0)</code>.</p>
+ <h3>D · Branching <span class="tag t-br">if / else</span></h3>
+ <pre><span class="k">if</span> (teks === '') {
+  <span class="k">return</span> {benar:false, alasan:'Tidak menjawab'};
+} <span class="k">else if</span> (huruf awal ≠ huruf ronde) {
+  <span class="k">return</span> {benar:false, alasan:'Tidak diawali huruf H'};
+} <span class="k">else if</span> (tidak ada di kamus) {
+  <span class="k">return</span> {benar:false, alasan:'Bukan nama hewan'};
+} <span class="k">else</span> {
+  <span class="k">return</span> {benar:true, alasan:'Benar'};
+}</pre>
+ <p style="font-size:12.5px;margin:2px 0">Syarat dicek berurutan dan berhenti di syarat pertama yang gagal. Skor: <code>if (p.hasil.benar) p.skor += POIN_BENAR</code> (+10).</p>
+ <div class="tip" style="font-size:12.5px">Percabangan juga ada di: kategori Acak, syarat boleh gabung, peringkat sama, "Seri!", dan layar mana yang tampil.</div>`});
+
+/* 14 Bab 9 */
+P.push({t:'Bab 9 · IPO',h:`
+ <span class="bab">Bab 9</span><h2>Input – Process – Output</h2><div class="orn"></div>
+ <table style="font-size:12.5px">
+  <tr><th style="width:24%">Rancangan</th><th>Di website</th><th>Di kode</th></tr>
+  <tr><td colspan="3" style="background:#dbe3f5"><b>INPUT</b></td></tr>
+  <tr><td>Nama</td><td>Kolom "Nama kamu"</td><td><code>ambilNama</code></td></tr>
+  <tr><td>Kategori</td><td>Pengaturan lobby</td><td><code>prosesAtur</code></td></tr>
+  <tr><td>Jumlah jari</td><td>6 tombol tangan</td><td><code>prosesPilihJari</code></td></tr>
+  <tr><td>Jawaban</td><td>Kolom + Kirim</td><td><code>prosesJawab</code></td></tr>
+  <tr><td colspan="3" style="background:#fbeec6"><b>PROCESS</b></td></tr>
+  <tr><td>Terima jari</td><td>Tanda ✓</td><td><code>cekSemuaSelesai</code></td></tr>
+  <tr><td>Total jari</td><td>"Total: 8 jari"</td><td><code>hitungTotalJari</code></td></tr>
+  <tr><td>Total → huruf</td><td>Animasi A…H</td><td><code>jariKeHuruf</code></td></tr>
+  <tr><td>Cek jawaban</td><td>Hijau/merah</td><td><code>periksaJawaban</code></td></tr>
+  <tr><td>Skor</td><td>+10 / 0</td><td><code>nilaiSemuaJawaban</code></td></tr>
+  <tr><td>Peringkat</td><td>Papan skor</td><td><code>hitungPeringkat</code></td></tr>
+  <tr><td colspan="3" style="background:#dcebd2"><b>OUTPUT</b></td></tr>
+  <tr><td>Huruf</td><td>Kotak huruf besar</td><td><code>layarHuruf</code></td></tr>
+  <tr><td>Benar/salah</td><td>Daftar hasil</td><td><code>barisHasil</code></td></tr>
+  <tr><td>Skor</td><td>Papan &amp; bar atas</td><td><code>isiPapanSkor</code></td></tr>
+  <tr><td>Pemenang</td><td>"Budi menang!"</td><td><code>layarSelesai</code></td></tr>
+ </table>`});
+
+/* 15 Bab 10 + 11 */
+P.push({t:'Bab 10–11',h:`
+ <span class="bab">Bab 10</span><h2>Cek fitur rancangan</h2>
+ <table style="font-size:12.5px;margin:4px 0">
+  <tr><td>✓ Menu utama</td><td>✓ Buat &amp; gabung room</td></tr>
+  <tr><td>✓ Pilih kategori</td><td>✓ Hitung jari → huruf</td></tr>
+  <tr><td>✓ Kolom jawaban</td><td>✓ Pemeriksaan otomatis</td></tr>
+  <tr><td>✓ Penghitung skor</td><td>✓ Batas waktu</td></tr>
+  <tr><td>✓ Leaderboard</td><td>✓ Hasil akhir &amp; Main Lagi</td></tr>
+ </table>
+ <span class="bab" style="margin-top:6px">Bab 11</span><h2 style="font-size:22px">Mengubah isi game</h2>
+ <h3 style="margin-top:4px">Tambah kata ke kamus <small style="color:#7a5a3a">kamus.js</small></h3>
+ <pre>hewan: \`anjing, ayam, ... , zebra, <span class="k">kakaktua raja</span>\`,</pre>
+ <p style="font-size:12.5px;margin:2px 0">Huruf besar/kecil, spasi, tanda hubung tak berpengaruh. Nama Orang cukup nama depan.</p>
+ <h3 style="margin-top:6px">Ubah poin &amp; waktu <small style="color:#7a5a3a">wasit.js (paling atas)</small></h3>
+ <pre><span class="k">const</span> POIN_BENAR = 10;
+<span class="k">const</span> DETIK_PILIH_JARI = 10;
+<span class="k">const</span> DETIK_TAMPIL_HURUF = 6;
+<span class="k">const</span> MAKS_PEMAIN = 8;</pre>
+ <p style="font-size:12.5px;margin:2px 0">Pilihan jumlah ronde &amp; waktu menjawab ada di <code>index.html</code>, dicek ulang di <code>prosesAtur</code>.</p>
+ <h3 style="margin-top:6px">Ganti server pesan <small style="color:#7a5a3a">jaringan.js</small></h3>
+ <pre><span class="k">const</span> ALAMAT_SERVER_PESAN =
+ 'wss://broker.emqx.io:8084/mqtt';
+<span class="c">// alternatif: wss://broker.hivemq.com:8884/mqtt</span></pre>`});
+
+/* 16 Bab 12 */
+P.push({t:'Bab 12 · Masalah',h:`
+ <span class="bab">Bab 12</span><h2>Kalau ada masalah</h2><div class="orn"></div>
+ <table style="font-size:12.2px">
+  <tr><th style="width:34%">Masalah</th><th>Penyebab &amp; solusi</th></tr>
+  <tr><td>Room tidak ketemu</td><td>Kode salah atau tab host sudah ditutup. Cek kode; pencarian berhenti setelah 10 dtk.</td></tr>
+  <tr><td>Room tiba-tiba bubar</td><td>Tab host ditutup/di-refresh. Buat room baru.</td></tr>
+  <tr><td>"Koneksi ke host putus"</td><td>12 detik tak ada kabar dari host (internet putus / layar HP mati). Tersambung lagi → lanjut otomatis. Pakai laptop sebagai host.</td></tr>
+  <tr><td>Pemain refresh</td><td>Aman: masuk lagi dengan skor sama.</td></tr>
+  <tr><td>Jawaban benar dianggap salah</td><td>Belum ada di kamus. Host tekan ⇄, lalu tambahkan ke <code>kamus.js</code>.</td></tr>
+  <tr><td>Titik bar atas kuning / merah</td><td>Menyambung / terputus dari server pesan. Cek internet; dicoba ulang tiap 2 dtk.</td></tr>
+  <tr><td>Tak bisa gabung di tengah game</td><td>Disengaja agar skor adil. Tunggu Main Lagi.</td></tr>
+ </table>
+ <div class="tip warn" style="font-size:12.5px"><b>Catatan privasi:</b> nama dan jawaban dikirim lewat server pesan publik; siapa pun yang tahu kode room bisa melihatnya. Pakai nama panggilan, jangan tulis data pribadi.</div>`});
+
+/* 17 Aktivitas: simulator */
+P.push({t:'Aktivitas Interaktif',h:`
+ <span class="bab" style="background:var(--nila)">Aktivitas 1</span><h2>Simulator jari → huruf</h2><div class="orn"></div>
+ <p style="font-size:13.5px">Atur jari tiap pemain (0–5). Rumusnya sama dengan <code>jariKeHuruf</code>: <code>ALFABET[(total − 1) % 26]</code>.</p>
+ <div class="fingers" id="sim"></div>
+ <div class="big"><div class="kotak" id="kotak">?</div></div>
+ <div class="simtxt" id="simtxt"></div>
+ <div class="tip" style="font-size:12.5px">Coba: total 26 → Z, total 27 → A (balik lagi!). Total 0 → "Ulang ya!".</div>
+ <button class="btn" id="simAcak" style="margin:4px auto 0;display:block">🎲 Acak jari</button>`});
+
+/* 18 Aktivitas: kuis */
+const QUIZ=[
+ {q:'Total jari 3 + 2 + 3 menghasilkan huruf…',o:['G','H','I','C'],a:1,e:'8 → huruf ke-8 = H.'},
+ {q:'File mana yang memuat seluruh aturan main (si "wasit")?',o:['app.js','kamus.js','wasit.js','style.css'],a:2,e:'wasit.js, dan hanya jalan di browser host.'},
+ {q:'Pilih jari diulang sampai total bukan 0. Ini contoh…',o:['Sequence','Loop until','Branching saja','Bukan algoritma'],a:1,e:'do { … } while (total === 0).'},
+ {q:'Total jari 27 menghasilkan huruf…',o:['Z','AA','A','Error'],a:2,e:'(27−1) % 26 = 0 → A.'},
+ {q:'Jawaban "Kucing" di ronde huruf H dinilai…',o:['Benar +10','Salah 0','Diulang','Host harus ganti'],a:1,e:'Huruf awal ≠ H, jadi salah (0 poin).'}
+];
+P.push({t:'Aktivitas Interaktif',h:`
+ <span class="bab" style="background:var(--nila)">Aktivitas 2</span><h2>Kuis kilat</h2><div class="orn"></div>
+ <div id="quiz"></div><div class="score" id="score"></div>
+ <button class="btn" id="quizReset" style="margin:6px auto 0;display:block">↺ Ulangi kuis</button>`});
+
+/* 19 Rangkuman */
+P.push({t:'Rangkuman',h:`
+ <span class="bab">Rangkuman</span><h2>Poin penting</h2><div class="orn"></div>
+ <div class="card gold"><b>Cara main</b><ul class="l">
+  <li>Buat room → teman gabung pakai kode 4 huruf.</li>
+  <li>Tiap ronde: pilih jari (10 dtk) → total jadi huruf → jawab kata (30 dtk) → +10 jika benar.</li>
+  <li>Skor tertinggi menang; skor sama = juara bersama.</li></ul></div>
+ <div class="card nila"><b>Cara kerja kode</b><ul class="l">
+  <li>Website statis; <b>wasit.js</b> berjalan di browser host.</li>
+  <li>Pemain kirim <b>aksi</b>, wasit mengumumkan <b>keadaan</b>, layar digambar ulang.</li>
+  <li>Enam tahap: lobby → pilih-jari → huruf → jawab → hasil → selesai.</li></ul></div>
+ <div class="card"><b>Empat konsep algoritma</b><ul class="l">
+  <li><b>Sequence:</b> urutan satu ronde.</li><li><b>Looping:</b> hitung jari tiap pemain.</li>
+  <li><b>Loop until:</b> ulang ronde &amp; ulang jika total 0.</li><li><b>Branching:</b> cek jawaban benar/salah.</li></ul></div>
+ <div class="tip" style="font-size:13px">Ingat: jangan tutup tab host, dan pakai nama panggilan saja.</div>`});
+
+/* 20 Penutup */
+P.push({t:'Penutup',h:`
+ <div class="final">
+  <div class="blocks" aria-hidden="true" style="transform:scale(.7)"><div class="blk" style="background:#e3b873;--r:-6deg">A</div><div class="blk" style="background:#c9573c;--r:3deg;color:#fff3dd">B</div><div class="blk" style="background:#3b5a9a;--r:-3deg;color:#fff3dd">C</div></div>
+  <span class="bab" style="margin-top:6px">Penutup</span>
+  <h2 style="font-size:32px;margin:10px 0">Terima kasih!</h2>
+  <p>Sekarang kamu tahu cara memainkan ABC Lima Dasar dan bagaimana kodenya bekerja. Ada pertanyaan atau ide untuk game ini?</p>
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;width:100%">
+   <a class="btn" style="text-decoration:none;text-align:center" href="${GAME}" target="_blank" rel="noopener">▶ Main sekarang</a>
+   
+   <button class="btn" data-go="0">↺ Kembali ke sampul</button>
+  </div>
+ </div>`});
+
+/* 21 Sampul belakang */
+P.push({t:'',cls:'cover',nonum:1,h:`
+ <div class="blocks" aria-hidden="true" style="transform:scale(.6)"><div class="blk" style="background:#e3b873;--r:-6deg">A</div><div class="blk" style="background:#c9573c;--r:3deg;color:#fff3dd">B</div><div class="blk" style="background:#3b5a9a;--r:-3deg;color:#fff3dd">C</div></div>
+ <div class="gar" aria-hidden="true"></div><p>ABC Lima Dasar · Dokumentasi Game Digital</p>`});
+
+/* ============ ENGINE ============ */
+const N=P.length, LEAVES=N/2;
+const book=document.getElementById('book'), stage=document.getElementById('stage');
+let cur=0;             // halaman kiri yang sedang tampil sebagai "spread" (wide) -> indeks genap logis
+let spread=0;          // 0..LEAVES : jumlah leaf yang sudah dibalik
+let single=false, idx=0; // mode sempit
+const pageHTML=(i,side)=>{const p=P[i];return `<div class="page ${p.cls||''}" ${p.nonum?'':''}>
+  ${p.t&&!p.cls?`<span class="pt">${p.t}</span>`:''}${p.h}${p.nonum?'':`<span class="pn">${i+1}</span>`}</div>`};
+
+for(let l=0;l<LEAVES;l++){
+  const f=2*l,b=2*l+1;
+  const d=document.createElement('div');d.className='leaf';d.style.zIndex=LEAVES-l;d.dataset.l=l;
+  d.innerHTML=`<div class="face front">${pageHTML(f)}</div><div class="face back">${pageHTML(b)}</div>`;
+  book.appendChild(d);
+}
+const sg=document.createElement('div');sg.id='single';book.appendChild(sg);
+
+const leaves=[...book.querySelectorAll('.leaf')];
+function layout(){
+  single=innerWidth<900||innerWidth<innerHeight*1.05;
+  document.body.classList.toggle('single',single);
+  const PW=440,PH=920,sw=stage.clientWidth,sh=stage.clientHeight-10;
+  const W=single?PW:PW*2;
+  const s=Math.min(sw/(W+30),sh/(PH+20),1.6);
+  // posisi: spread 0 (sampul) -> buku digeser kiri supaya sampul tampil di tengah
+  let shift=0;
+  if(!single){ if(spread===0)shift=-PW/2; else if(spread===LEAVES)shift=PW/2; }
+  book.style.transform=`translate(${-W/2*s+shift*s}px,${-PH/2*s}px) scale(${s})`;
+  book.style.transition='transform .9s cubic-bezier(.5,.1,.2,1)';
+}
+function setSpread(n,instant){
+  spread=Math.max(0,Math.min(LEAVES,n));
+  leaves.forEach((el,i)=>{
+    el.classList.toggle('flipped',i<spread);
+    // z-index: dibalik -> naik berurutan, belum -> turun
+    el.style.zIndex=i<spread?i+1:LEAVES-i;
+  });
+  layout();
+}
+function show(){
+  const wideP = single?idx: (spread===0?0:(spread===LEAVES?N-1:spread*2-1));
+  const lab=document.getElementById('lab');
+  if(single){
+    sg.innerHTML=pageHTML(idx);sg.classList.remove('anim');void sg.offsetWidth;sg.classList.add('anim');
+    lab.textContent=idx===0?'Sampul':idx===N-1?'Sampul belakang':`Halaman ${idx+1} / ${N}`;
+    document.getElementById('prog').firstElementChild.style.width=(idx/(N-1)*100)+'%';
+    bindLinks(sg);simRender();quizRender();
+  }else{
+    if(spread===0)lab.textContent='Sampul';
+    else if(spread===LEAVES)lab.textContent='Sampul belakang';
+    else lab.textContent=`Halaman ${spread*2} – ${spread*2+1} / ${N}`;
+    document.getElementById('prog').firstElementChild.style.width=(spread/LEAVES*100)+'%';
+  }
+  const atS=single?idx===0:spread===0, atE=single?idx===N-1:spread===LEAVES;
+  bPrev.disabled=bFirst.disabled=atS; bNext.disabled=bLast.disabled=atE;
+}
+function goPage(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(single){idx=i}else{ spread=Math.ceil(i/2)===0?0:Math.floor((i+1)/2); if(i===N-1)spread=LEAVES; setSpread(spread);}
+  show();
+}
+function next(){single?goPage(idx+1):goPage(Math.min(N-1,spread===LEAVES?N-1:spread*2+1+ (spread===0?0:0)) ) }
+function nextS(){ if(single){goPage(idx+1)}else{setSpread(spread+1);show()} }
+function prevS(){ if(single){goPage(idx-1)}else{setSpread(spread-1);show()} }
+const bPrev=document.getElementById('bPrev'),bNext=document.getElementById('bNext'),bFirst=document.getElementById('bFirst'),bLast=document.getElementById('bLast');
+bNext.onclick=nextS;bPrev.onclick=prevS;bFirst.onclick=()=>goPage(0);bLast.onclick=()=>goPage(N-1);
+document.getElementById('bToc').onclick=()=>goPage(1);
+addEventListener('keydown',e=>{
+  if(/input|textarea/i.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')nextS();
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')prevS();
+  else if(e.key==='Home')goPage(0);else if(e.key==='End')goPage(N-1);
+});
+// klik tepi halaman
+stage.addEventListener('click',e=>{
+  if(e.target.closest('a,button,input,.shot,.q,.fingers'))return;
+  const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width;
+  if(x>.75)nextS();else if(x<.25)prevS();
+  else{ // klik pada halaman kanan/kiri buku
+    const f=e.target.closest('.face');
+    if(f&&f.classList.contains('front')&&!single)nextS();
+    else if(f&&f.classList.contains('back')&&!single)prevS();
+  }
+});
+// swipe
+let sx=null;stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)(dx<0?nextS:prevS)();sx=null});
+function bindLinks(root){root.querySelectorAll('[data-go]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();goPage(+b.dataset.go)})}
+bindLinks(book);
+
+/* ---- lightbox ---- */
+document.addEventListener('click',e=>{const im=e.target.closest('.shot img'),lb=document.getElementById('lb');
+ if(im){e.stopPropagation();lb.firstElementChild.src=im.dataset.full||im.src;lb.firstElementChild.alt=im.alt;lb.classList.add('on')}
+ else if(e.target.closest('#lb'))lb.classList.remove('on')},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+/* ---- simulator ---- */
+const ALF='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const NAMA=['Budi','Sari','Doni'];let jari=[3,2,3];
+function simRender(){
+  const el=document.querySelectorAll('#sim');
+  el.forEach(box=>{
+    box.innerHTML=NAMA.map((n,i)=>`<div class="pl"><label>${n}</label><div class="row"><button aria-label="Kurangi jari ${n}" data-i="${i}" data-d="-1">−</button><output>${jari[i]}</output><button aria-label="Tambah jari ${n}" data-i="${i}" data-d="1">+</button></div></div>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=+b.dataset.i;jari[i]=Math.max(0,Math.min(5,jari[i]+ +b.dataset.d));simRender()});
+  });
+  const tot=jari.reduce((a,b)=>a+b,0);
+  document.querySelectorAll('#kotak').forEach(k=>{k.textContent=tot===0?'—':ALF[(tot-1)%26];k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop');setTimeout(()=>k.classList.remove('pop'),200)});
+  const t=tot===0?'Total 0 jari → "Ulang ya!" Semua memilih lagi.':`Total ${tot} jari → posisi ${tot-1} → huruf ${ALF[(tot-1)%26]}`;
+  document.querySelectorAll('#simtxt').forEach(s=>s.textContent=t);
+}
+document.addEventListener('click',ev=>{const t=ev.target.closest('#simAcak');if(t){ev.stopPropagation();jari=jari.map(()=>Math.floor(Math.random()*6));simRender()}});
+simRender();
+
+/* ---- kuis ---- */
+let qa={};
+function quizRender(){
+  document.querySelectorAll('#quiz').forEach(box=>{
+    box.innerHTML=QUIZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p><div class="o">${q.o.map((o,j)=>`<button data-q="${i}" data-j="${j}" class="${qa[i]!=null?(j===q.a?'ok':(qa[i]===j?'no':'')):''}" ${qa[i]!=null?'disabled':''}>${o}</button>`).join('')}</div><div class="fb2">${qa[i]!=null?(qa[i]===q.a?'✓ Benar. ':'✗ Belum tepat. ')+q.e:''}</div></div>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();qa[+b.dataset.q]=+b.dataset.j;quizRender()});
+  });
+  const done=Object.keys(qa).length,ok=QUIZ.filter((q,i)=>qa[i]===q.a).length;
+  document.querySelectorAll('#score').forEach(s=>s.textContent=done<QUIZ.length?`Terjawab ${done} / ${QUIZ.length}`:`Skor: ${ok*20} / 100 ${ok===5?'🏆 Sempurna!':ok>=3?'👍 Bagus!':'📖 Baca lagi bab 5–8 ya'}`);
+}
+document.addEventListener('click',ev=>{const t=ev.target.closest('#quizReset');if(t){ev.stopPropagation();qa={};quizRender()}});
+quizRender();
+
+addEventListener('resize',()=>{const was=single;layout();if(was!==single){single?(idx=spread===0?0:Math.min(N-1,spread*2)):(spread=Math.min(LEAVES,Math.ceil(idx/2)));if(!single)setSpread(spread);show()}else show()});
+layout();setSpread(0);show();
+// deep link ?p=5
+const q=new URLSearchParams(location.search).get('p');if(q)goPage(+q);
+</script>
+</body>
+</html>
